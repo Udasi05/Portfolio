@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>404 — Page Not Found · Anish Udasi</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f7f5f0;
+        --paper-soft: #faf8f5;
+        --sheet: #ffffff;
+        --rule: #ded4c6;
+        --rule-strong: #c7b8a3;
+        --ink: #141210;
+        --ink-3: #44403c;
+        --ink-4: #57534e;
+        --amber: #b45309;
+        --amber-wash: #fef3c7;
+        --teal: #0f766e;
+        --violet: #6d28d9;
+        --font-display: "Bricolage Grotesque", "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-sans: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1.25rem;
+        font-family: var(--font-sans);
+        color: var(--ink-3);
+        background-color: var(--paper);
+        background-image:
+          radial-gradient(52rem 30rem at 108% -12%, rgba(20, 184, 166, 0.08), transparent 62%),
+          radial-gradient(46rem 28rem at -14% 112%, rgba(139, 92, 246, 0.07), transparent 64%);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      .aura {
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        filter: blur(60px);
+        z-index: 0;
+        animation: float-aura 16s ease-in-out infinite;
+      }
+      .aura-a {
+        top: -6rem;
+        left: -6rem;
+        width: 24rem;
+        height: 24rem;
+        background: radial-gradient(circle, rgba(217, 155, 82, 0.22), transparent 70%);
+      }
+      .aura-b {
+        right: -8rem;
+        bottom: -8rem;
+        width: 26rem;
+        height: 26rem;
+        background: radial-gradient(circle, rgba(45, 212, 191, 0.20), transparent 70%);
+        animation-duration: 21s;
+        animation-direction: reverse;
+      }
+
+      .card {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 44rem;
+        padding: 3rem 2rem;
+        text-align: center;
+        background: var(--sheet);
+        border: 1.5px solid #d4bfa4;
+        border-top: 2px solid #d99b52;
+        border-radius: 16px;
+        box-shadow:
+          0 2px 4px rgba(120, 74, 24, 0.07),
+          0 24px 60px -30px rgba(28, 25, 23, 0.45);
+        animation: card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .kicker {
+        display: inline-block;
+        margin: 0 0 1.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--amber);
+      }
+
+      h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(4.5rem, 18vw, 8rem);
+        font-weight: 800;
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+        background: linear-gradient(
+          180deg,
+          #b45309 0%,
+          #d99b52 35%,
+          #0f766e 70%,
+          #6d28d9 100%
+        );
+        background-size: 220% 220%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: gradient-pan 9s ease-in-out infinite;
+      }
+
+      h2 {
+        margin: 1.25rem 0 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.25rem, 4vw, 1.6rem);
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+
+      p.lead {
+        margin: 0.75rem auto 0;
+        max-width: 32rem;
+        font-size: 1rem;
+        line-height: 1.7;
+        color: var(--ink-4);
+      }
+
+      .rule {
+        height: 1px;
+        margin: 2rem 0;
+        background-image: linear-gradient(
+          90deg,
+          var(--rule),
+          var(--rule-strong),
+          var(--rule)
+        );
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+      }
+
+      .btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1.25rem;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        overflow: hidden;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.25s ease,
+          background-color 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .btn::after {
+        content: "";
+        position: absolute;
+        top: -20%;
+        bottom: -20%;
+        left: 0;
+        width: 45%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+        transform: translateX(-140%) skewX(-18deg);
+        transition: transform 0.65s ease;
+      }
+      .btn:hover::after {
+        transform: translateX(260%) skewX(-18deg);
+      }
+      .btn-primary {
+        color: #fff;
+        background: var(--ink);
+        border: 1px solid var(--ink);
+        box-shadow: 0 1px 2px rgba(28, 25, 23, 0.1);
+      }
+      .btn-primary:hover {
+        background: #292524;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px -6px rgba(28, 25, 23, 0.45);
+      }
+      .btn-secondary {
+        color: var(--ink);
+        background: var(--sheet);
+        border: 1px solid var(--rule-strong);
+      }
+      .btn-secondary:hover {
+        background: var(--paper-soft);
+        border-color: #a8a29e;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 16px -8px rgba(28, 25, 23, 0.28);
+      }
+
+      .meta {
+        margin: 2rem 0 0;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+        color: #78716c;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      @keyframes float-aura {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        50% {
+          transform: translate3d(0, -22px, 0) scale(1.07);
+        }
+      }
+
+      @keyframes gradient-pan {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      @keyframes card-in {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="aura aura-a" aria-hidden="true"></div>
+    <div class="aura aura-b" aria-hidden="true"></div>
+
+    <main class="card">
+      <span class="kicker">ERR_PAGE_NOT_FOUND</span>
+      <h1>404</h1>
+      <h2>This page isn&rsquo;t in the dossier.</h2>
+      <p class="lead">
+        The link you followed may be broken, or the page may have moved. Everything on the
+        portfolio lives on a single page — the index below will get you back on track.
+      </p>
+
+      <div class="rule" aria-hidden="true"></div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="/">Return to portfolio</a>
+        <a class="btn btn-secondary" href="/#projects">Browse projects</a>
+        <a class="btn btn-secondary" href="mailto:anishudasi14@gmail.com">Report a broken link</a>
+      </div>
+
+      <p class="meta">ANISH UDASI · VESIT MUMBAI · 404</p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Site mark, option B: a slim cream A inside a thin amber frame, on the
+       hero ink. Reads as a dossier stamp: the frame shows from 32px up. -->
+  <rect width="100" height="100" rx="22" fill="#0B0D12" />
+  <rect x="9" y="9" width="82" height="82" rx="14" fill="none" stroke="#D99B52" stroke-width="2.5" />
+  <path fill-rule="evenodd" fill="#F7F5F0" transform="translate(14 12) scale(0.72)"
+    d="M50 14 L84 86 H67 L61 72 H39 L33 86 H16 Z M50 36 L57 58 H43 Z" />
+</svg>
