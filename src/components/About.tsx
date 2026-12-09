@@ -61,9 +61,6 @@ export function About() {
                 src="/assets/profile.jpg"
                 alt="Portrait of Anish Udasi"
                 loading="lazy"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = "/assets/anish-suit.jpg";
-                }}
               />
             </motion.div>
 
@@ -145,5 +142,3 @@ export function About() {
     </section>
   );
 }
-
-export default About;

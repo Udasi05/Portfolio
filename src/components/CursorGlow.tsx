@@ -46,5 +46,3 @@ export function CursorGlow() {
     />
   );
 }
-
-export default CursorGlow;

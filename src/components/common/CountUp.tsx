@@ -40,5 +40,3 @@ export function CountUp({ value, decimals = 0, pad = 0, suffix = "", className }
     </span>
   );
 }
-
-export default CountUp;

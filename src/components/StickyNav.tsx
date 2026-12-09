@@ -107,5 +107,3 @@ export function StickyNav() {
     </AnimatePresence>
   );
 }
-
-export default StickyNav;

@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { SectionTitle } from "./common/SectionTitle";
 import { Card } from "./common/Card";
 import { Badge } from "./common/Badge";
 import { Button } from "./common/Button";
 import { projects, type Project } from "../data/projects";
 import { Highlight } from "./common/Highlight";
+import { useModalAccessibility } from "../hooks/useModalAccessibility";
 
 const GitHubIcon = ({ className = "h-4 w-4" }: { className?: string }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -18,16 +19,8 @@ const GitHubIcon = ({ className = "h-4 w-4" }: { className?: string }) => (
 );
 
 function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [onClose]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useModalAccessibility(dialogRef, onClose);
 
   return (
     <motion.div
@@ -39,9 +32,11 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
       className="fixed inset-0 z-[60] flex items-center justify-center bg-stone-900/55 p-4 backdrop-blur-sm"
     >
       <motion.div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
+        tabIndex={-1}
         initial={{ opacity: 0, y: 16, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -100,7 +95,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               className="btn-dossier-primary"
             >
               <GitHubIcon />
-              View source on GitHub
+              {project.link === "https://github.com/Udasi05" ? "Browse GitHub profile" : "View source on GitHub"}
             </a>
             <Button variant="secondary" onClick={onClose}>
               Close
@@ -213,5 +208,3 @@ export function Projects() {
     </section>
   );
 }
-
-export default Projects;

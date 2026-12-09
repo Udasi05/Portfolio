@@ -38,5 +38,3 @@ export function Highlight({
     </>
   );
 }
-
-export default Highlight;

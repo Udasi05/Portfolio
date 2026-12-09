@@ -1,12 +1,13 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { SectionTitle } from "./common/SectionTitle";
 import { Card } from "./common/Card";
 import { Button } from "./common/Button";
 import { education } from "../data/education";
 import { certifications, type Certification } from "../data/certifications";
+import { useModalAccessibility } from "../hooks/useModalAccessibility";
 
-type FilterTab = "all" | "hackathon" | "certification";
+type FilterTab = "all" | "hackathon" | "certification" | "competition";
 
 const TYPE_LABEL: Record<Certification["type"], string> = {
   hackathon: "Hackathon",
@@ -31,18 +32,8 @@ function CertificateModal({
   cert: Certification;
   onClose: () => void;
 }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [onClose]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useModalAccessibility(dialogRef, onClose);
 
   const isImage = isImageFile(cert.file);
 
@@ -56,9 +47,11 @@ function CertificateModal({
       className="fixed inset-0 z-[60] flex items-center justify-center bg-stone-900/55 p-4 backdrop-blur-sm"
     >
       <motion.div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="certificate-modal-title"
+        tabIndex={-1}
         initial={{ opacity: 0, y: 16, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -152,18 +145,19 @@ export function EducationCertifications() {
   const timeline = [...education].sort((a, b) => b.level - a.level);
 
   const hackathonCount = certifications.filter((c) => c.type === "hackathon").length;
-  const certCount = certifications.length - hackathonCount;
+  const certCount = certifications.filter((c) => c.type === "certification").length;
+  const competitionCount = certifications.filter((c) => c.type === "competition").length;
 
   const filtered = certifications.filter((c) => {
     if (filter === "all") return true;
-    if (filter === "hackathon") return c.type === "hackathon";
-    return c.type === "certification" || c.type === "competition";
+    return c.type === filter;
   });
 
   const tabs: { id: FilterTab; label: string }[] = [
     { id: "all", label: `All (${certifications.length})` },
     { id: "hackathon", label: `Hackathons (${hackathonCount})` },
     { id: "certification", label: `Certifications (${certCount})` },
+    { id: "competition", label: `Competitions (${competitionCount})` },
   ];
 
   return (
@@ -264,8 +258,6 @@ export function EducationCertifications() {
               <Card
                 key={cert.id}
                 delay={index * 0.04}
-                onClick={() => setSelected(cert)}
-                ariaLabel={`Open certificate preview for ${cert.title}`}
                 className="h-full !p-5"
               >
                 <div className="card-head !mb-2.5">
@@ -295,12 +287,17 @@ export function EducationCertifications() {
                 )}
 
                 <div className="card-foot !pt-3 mt-4 flex items-center justify-between gap-3">
-                  <span className="card-link min-w-0 justify-start gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(cert)}
+                    aria-label={`Open certificate preview for ${cert.title}`}
+                    className="card-link min-w-0 cursor-pointer justify-start gap-1.5 text-left"
+                  >
                     <span>View certificate</span>
                     <span className="card-link-arrow" aria-hidden="true">
                       →
                     </span>
-                  </span>
+                  </button>
 
                   {cert.verifyUrl && (
                     <a
@@ -328,5 +325,3 @@ export function EducationCertifications() {
     </section>
   );
 }
-
-export default EducationCertifications;

@@ -62,6 +62,13 @@ export function Card({
 
   const handleKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (!onClick) return;
+    // Links and controls inside a card keep their own keyboard behavior.
+    if (
+      e.target !== e.currentTarget &&
+      (e.target as HTMLElement).closest("a, button, input, select, textarea, [contenteditable='true']")
+    ) {
+      return;
+    }
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       onClick();

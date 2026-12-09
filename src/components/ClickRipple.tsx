@@ -77,5 +77,3 @@ export function ClickRipple() {
     </div>
   );
 }
-
-export default ClickRipple;

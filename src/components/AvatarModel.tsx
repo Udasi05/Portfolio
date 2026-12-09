@@ -51,11 +51,17 @@ export const AvatarModel: React.FC<AvatarModelProps> = ({
     const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 1400);
     camera.position.set(0, 0, 260);
 
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance",
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      // The CSS hero background remains visible when WebGL is unavailable.
+      return;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, width < 768 ? 1.5 : 2));
 
@@ -309,5 +315,3 @@ export const AvatarModel: React.FC<AvatarModelProps> = ({
     />
   );
 };
-
-export default AvatarModel;
